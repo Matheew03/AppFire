@@ -4,7 +4,13 @@ import 'package:app_fire/screens/loginScreen.dart';
 import 'package:app_fire/screens/registroScreen.dart';
 import 'package:flutter/material.dart';
 
-void main() {
+//Firebase
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
   runApp(AppFire());
 }
 
@@ -14,13 +20,13 @@ class AppFire extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      initialRoute: '/guardar',
+      initialRoute: '/leer',
 
       routes: {
         '/': (context) => Loginscreen(),
         '/registro': (context) => Registroscreen(),
         '/guardar': (context) => Guardarscreen(),
-        'leer': (context) => Listarscreen(),
+        '/leer': (context) => Listarscreen(),
       },
     );
   }
